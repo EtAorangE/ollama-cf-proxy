@@ -1,0 +1,14 @@
+# Cloudflare Tunnel 配置文件
+# 将此文件放在运行 Ollama 的服务器上
+# 路径：~/.cloudflared/config.yml
+
+tunnel: <你的-Tunnel-ID>
+credentials-file: /root/.cloudflared/<你的-Tunnel-ID>.json
+
+ingress:
+  # Ollama API 路由
+  - hostname: ollama.<你的域名>.com
+    service: http://localhost:11434
+
+  # 默认规则（必须）
+  - service: http_status:404

@@ -1,0 +1,29 @@
+{
+  "name": "ollama-cf-proxy",
+  "version": "1.0.0",
+  "description": "Ollama proxy for Cloudflare Workers with Tunnel support - OpenAI compatible API",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "keywords": [
+    "ollama",
+    "cloudflare",
+    "worker",
+    "proxy",
+    "openai",
+    "llm"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240117.0",
+    "typescript": "^5.3.3",
+    "wrangler": "^3.24.0"
+  },
+  "dependencies": {
+    "hono": "^4.0.0"
+  }
+}

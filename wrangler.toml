@@ -1,0 +1,34 @@
+# Cloudflare Workers 配置文件
+# Ollama 代理
+
+name = "ollama-proxy"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Worker 配置
+[vars]
+# Ollama 服务地址（通过 Tunnel 暴露的地址）
+# 格式：https://your-tunnel-name.your-subdomain.workers.dev
+# 或者使用 Cloudflare Tunnel 分配的域名
+OLLAMA_HOST = "http://ollama.localhost:11434"
+
+# 开发环境配置
+[dev]
+port = 8787
+local_protocol = "http"
+
+# 生产环境配置
+[env.production]
+name = "ollama-proxy-prod"
+# 生产环境的 Ollama 地址需要通过 secret 或 vars 设置
+# [env.production.vars]
+# OLLAMA_HOST = "https://your-ollama-tunnel.example.com"
+
+# 限制配置
+[limits]
+cpu_ms = 60000  # CPU 时间限制 (毫秒)，Ollama 响应可能较慢
+
+# 机密环境变量 (通过 wrangler secret put 设置)
+# OLLAMA_HOST - Ollama 服务地址（通过 Tunnel 暴露）
+# API_KEY - 可选的 API Key 认证
